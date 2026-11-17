@@ -113,6 +113,10 @@ means = []
 stddevs = []
 #vars = []
 
+for K in Compared.keys():
+	if not K in Baseline.keys():
+		print("skipping bench: ", K)
+
 for K in Baseline.keys():
 	if not K in Compared.keys():
 		print("skipping bench: ", K)
@@ -162,7 +166,7 @@ if options.geomean:
 if options.bar_values:
 	plt.bar_label(bar1, fmt='%.2f', label_type='edge', rotation='vertical', fontsize='small')
 
-# plt.legend()
+plt.legend()
 plt.tight_layout()
 
 if options.output:
