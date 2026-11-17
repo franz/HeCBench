@@ -53,14 +53,14 @@
   "all-pairs-distance-hip": [
     "(?:Average kernel execution time \\(w/o shared memory\\): )([0-9.+-e]+)",
     [
-      "10000"
+      "100"
     ]
   ],
 
   "all-pairs-distance-sycl": [
     "(?:Average kernel execution time \\(w/o shared memory\\): )([0-9.+-e]+)",
     [
-      "10000"
+      "100"
     ]
   ],
 
@@ -118,7 +118,7 @@
     "(?:kernel execution time: )([0-9.+-e]+)(?: ms)",
     [
       "-n",
-      "8192"
+      "4096"
     ]
   ],
 
@@ -126,7 +126,7 @@
     "(?:kernel execution time: )([0-9.+-e]+)(?: ms)",
     [
       "-n",
-      "8192"
+      "4096"
     ]
   ],
 
@@ -151,7 +151,7 @@
       "1000",
       "1",
       "5",
-      "100"
+      "10"
     ]
   ],
 
@@ -162,7 +162,7 @@
       "1000",
       "1",
       "5",
-      "100"
+      "10"
     ]
   ],
 
@@ -233,16 +233,16 @@
   "burger-hip": [
     "(?:Total kernel execution time )([0-9.+-e]+)(?: \\(s\\))",
     [
-      "4096",
-      "4096"
+      "1024",
+      "1024"
     ]
   ],
 
   "burger-sycl": [
     "(?:Total kernel execution time )([0-9.+-e]+)(?: \\(s\\))",
     [
-      "4096",
-      "4096"
+      "1024",
+      "1024"
     ]
   ],
 
@@ -314,20 +314,6 @@
     ]
   ],
 
-  "columnarSolver-hip": [
-    "(?:Kernel execution time )([0-9.]+)",
-    [
-      "../columnarSolver-cuda/data"
-    ]
-  ],
-
-  "columnarSolver-sycl": [
-    "(?:Kernel execution time )([0-9.]+)",
-    [
-      "../columnarSolver-cuda/data"
-    ]
-  ],
-
   "compute-score-hip": [
     "(?:Kernel Time = )([0-9.+-e]+)(?: ms)"
   ],
@@ -350,31 +336,17 @@
     ]
   ],
 
-  "crossEntropy-hip": [
-    "(?:Average GPU kernel time \\(ms\\) : )([0-9.]+)",
-    [
-      "100"
-    ]
-  ],
-
-  "crossEntropy-sycl": [
-    "(?:Average GPU kernel time \\(ms\\) : )([0-9.]+)",
-    [
-      "100"
-    ]
-  ],
-
   "dct8x8-hip": [
     "(?:kernel execution time )([0-9.]+)",
     [
-      "8192", "8192", "100"
+      "2048", "2048", "10"
     ]
   ],
 
   "dct8x8-sycl": [
     "(?:kernel execution time )([0-9.]+)",
     [
-      "8192", "8192", "100"
+      "2048", "2048", "10"
     ]
   ],
 
@@ -397,28 +369,28 @@
   "entropy-hip": [
     "(?:execution time )([0-9.+-e]+)(?: \\(s\\))",
     [
-      "8192", "8192", "100"
+      "8192", "8192", "10"
     ]
   ],
 
   "entropy-sycl": [
     "(?:execution time )([0-9.+-e]+)(?: \\(s\\))",
     [
-      "8192", "8192", "100"
+      "8192", "8192", "10"
     ]
   ],
 
   "f16max-hip": [
     "(?:execution time )([0-9.+-e]+)(?: \\(us\\))",
     [
-      "100"
+      "10"
     ]
   ],
 
   "f16max-sycl": [
     "(?:execution time )([0-9.+-e]+)(?: \\(us\\))",
     [
-      "100"
+      "10"
     ]
   ],
 
@@ -501,14 +473,14 @@
   "goulash-hip": [
     "(?:total kernel time )([0-9.+-e]+)",
     [
-      "101", "5"
+      "20", "3"
     ]
   ],
 
   "goulash-sycl": [
     "(?:total kernel time )([0-9.+-e]+)",
     [
-      "101", "5"
+      "20", "3"
     ]
   ],
 
@@ -529,42 +501,42 @@
   "hausdorff-hip": [
     "(?:Average execution time of kernels: )([0-9.+-e]+)(?: \\(ms\\))",
     [
-      "100000", "100000", "100"
+      "100000", "100000", "10"
     ]
   ],
 
   "hausdorff-sycl": [
     "(?:Average execution time of kernels: )([0-9.+-e]+)(?: \\(ms\\))",
     [
-      "100000", "100000", "100"
+      "100000", "100000", "10"
     ]
   ],
 
   "heat2d-hip": [
     "([0-9.+-e]+)(?: usec/iter)",
     [
-      "4096", "8192", "1000", "data.txt"
+      "4096", "8192", "100", "data.txt"
     ]
   ],
 
   "heat2d-sycl": [
     "([0-9.+-e]+)(?: usec/iter)",
     [
-      "4096", "8192", "1000", "data.txt"
+      "4096", "8192", "100", "data.txt"
     ]
   ],
 
   "hellinger-hip": [
     "(?:Average kernel execution time )([0-9.+-e]+)(?: \\(s\\))",
     [
-      "100"
+      "10"
     ]
   ],
 
   "hellinger-sycl": [
     "(?:Average kernel execution time )([0-9.+-e]+)(?: \\(s\\))",
     [
-      "100"
+      "10"
     ]
   ],
 
@@ -573,7 +545,7 @@
     [
       "--width=4096",
       "--height=4096",
-      "--i=255"
+      "--i=24"
     ]
   ],
 
@@ -582,7 +554,7 @@
     [
       "--width=4096",
       "--height=4096",
-      "--i=255"
+      "--i=24"
     ]
   ],
 
@@ -591,7 +563,7 @@
     [
       "../hogbom-cuda/data/dirty_4096.img",
       "../hogbom-cuda/data/psf_4096.img",
-      "100"
+      "10"
     ]
   ],
 
@@ -600,103 +572,88 @@
     [
       "../hogbom-cuda/data/dirty_4096.img",
       "../hogbom-cuda/data/psf_4096.img",
-      "100"
+      "10"
     ]
   ],
 
   "hwt1d-hip": [
     "(?:device offload time )([0-9.+-e]+)(?: \\(s\\))",
     [
-      "8388608", "100"
+      "8388608", "10"
     ]
   ],
 
   "hwt1d-sycl": [
     "(?:device offload time )([0-9.+-e]+)(?: \\(s\\))",
     [
-      "8388608", "100"
+      "8388608", "10"
     ]
   ],
 
   "hybridsort-sycl": [
     "(?:GPU execution time: )([0-9.]+)",
-    ["r"],
-    "run"
+    ["r"]
   ],
 
   "hybridsort-hip": [
     "(?:GPU execution time: )([0-9.]+)",
-    ["r"],
-    "run"
+    ["r"]
   ],
 
-  "is-hip": [
-    "(?:execution time of the rank kernels )([0-9.+-e]+)(?: \\(s\\))",
-    [
-      "256", "256", "256"
-    ]
-  ],
-
-  "is-sycl": [
-    "(?:execution time of the rank kernels )([0-9.+-e]+)(?: \\(s\\))",
-    [
-      "256", "256", "256"
-    ]
-  ],
 
   "jenkins-hash-hip": [
     "(?:Average kernel execution time : )([0-9.+-e]+)(?: \\(s\\))",
     [
-      "256", "16777216", "100"
+      "256", "16777216", "10"
     ]
   ],
 
   "jenkins-hash-sycl": [
     "(?:Average kernel execution time : )([0-9.+-e]+)(?: \\(s\\))",
     [
-      "256", "16777216", "100"
+      "256", "16777216", "10"
     ]
   ],
 
   "keogh-hip": [
     "(?:Average kernel execution time: )([0-9.+-e]+)(?: \\(s\\))",
     [
-      "256", "16777216", "100"
+      "256", "16777216", "10"
     ]
   ],
 
   "keogh-sycl": [
     "(?:Average kernel execution time: )([0-9.+-e]+)(?: \\(s\\))",
     [
-      "256", "16777216", "100"
+      "256", "16777216", "10"
     ]
   ],
 
   "layout-hip": [
     "(?:Average kernel execution time \\(AoS\\): )([0-9.+-e]+)(?: \\(us\\))",
     [
-      "1000"
+      "100"
     ]
   ],
 
   "layout-sycl": [
     "(?:Average kernel execution time \\(AoS\\): )([0-9.+-e]+)(?: \\(us\\))",
     [
-      "1000"
+      "100"
     ]
   ],
 
   "lfib4-hip": [
     "(?:device time = )([0-9.+-e]+)",
     [
-      "200000000"
+      "2000000"
     ]
   ],
 
   "lfib4-sycl": [
     "(?:device time = )([0-9.+-e]+)",
     [
-      "200000000"
+      "2000000"
     ]
   ],
 
@@ -717,40 +674,40 @@
   "lombscargle-hip": [
     "(?:Average kernel execution time )([0-9.+-e]+)(?: \\(us\\))",
     [
-      "100"
+      "10"
     ]
   ],
 
   "lombscargle-sycl": [
     "(?:Average kernel execution time )([0-9.+-e]+)(?: \\(us\\))",
     [
-      "100"
+      "10"
     ]
   ],
 
   "lud-hip": [
     "(?:Total kernel execution time : )([0-9.]+)",
-    ["-s", "4096", "-v"],
+    ["-s", "1024", "-v"],
     "run"
   ],
 
   "lud-sycl": [
     "(?:Total kernel execution time : )([0-9.]+)",
-    ["-s", "4096", "-v"],
+    ["-s", "1024", "-v"],
     "run"
   ],
 
   "mandelbrot-hip": [
     "(?:Average kernel execution time: )([0-9.+-e]+)(?: ms)",
     [
-      "1000"
+      "100"
     ]
   ],
 
   "mandelbrot-sycl": [
     "(?:Average kernel execution time: )([0-9.+-e]+)(?: ms)",
     [
-      "1000"
+      "100"
     ]
   ],
 
@@ -771,14 +728,14 @@
   "maxpool3d-hip": [
     "(?:Average kernel execution time: )([0-9.+-e]+)(?: \\(s\\))",
     [
-      "2048", "2048", "96", "100"
+      "2048", "2048", "96", "10"
     ]
   ],
 
   "maxpool3d-sycl": [
     "(?:Average kernel execution time: )([0-9.+-e]+)(?: \\(s\\))",
     [
-      "2048", "2048", "96", "100"
+      "2048", "2048", "96", "10"
     ]
   ],
 
@@ -796,28 +753,14 @@
     ]
   ],
 
-  "minisweep-hip": [
-    "(?:kernel time: )([0-9.+-e]+)(?: \\(s\\))",
-    [
-      "--ncell_x", "8", "--ncell_y", "8", "--ncell_z", "8", "--niterations", "100"
-    ]
-  ],
-
-  "minisweep-sycl": [
-    "(?:kernel time: )([0-9.+-e]+)(?: \\(s\\))",
-    [
-      "--ncell_x", "8", "--ncell_y", "8", "--ncell_z", "8", "--niterations", "100"
-    ]
-  ],
-
   "minkowski-hip": [
     "(?:Average kernel execution time: )([0-9.+-e]+)(?: \\(s\\))",
-    [ "100" ]
+    [ "10" ]
   ],
 
   "minkowski-sycl": [
     "(?:Average kernel execution time: )([0-9.+-e]+)(?: \\(s\\))",
-    [ "100" ]
+    [ "10" ]
   ],
 
   "minmax-hip": [
@@ -832,12 +775,12 @@
 
   "mrc-sycl": [
     "(?:Average execution time of MRC kernel: )([0-9.]+)",
-    ["8192", "100"]
+    ["8192", "600"]
   ],
 
   "mrc-hip": [
     "(?:Average execution time of MRC kernel: )([0-9.]+)",
-    ["8192", "100"]
+    ["8192", "600"]
   ],
 
   "mr-sycl": [
@@ -852,7 +795,7 @@
     "(?:Average kernel execution time )([0-9.+-e]+)(?: \\(s\\))",
     [
       "100000",
-      "20"
+      "5"
     ]
   ],
 
@@ -860,21 +803,21 @@
     "(?:Average kernel execution time )([0-9.+-e]+)(?: \\(s\\))",
     [
       "100000",
-      "20"
+      "5"
     ]
   ],
 
   "nlll-hip": [
     "(?:nll loss forward reduce 2D kernel: )([0-9.+-e]+)(?: \\(us\\))",
     [
-      "2048", "640", "512", "40"
+      "2048", "640", "512", "6"
     ]
   ],
 
   "nlll-sycl": [
     "(?:nll loss forward reduce 2D kernel: )([0-9.+-e]+)(?: \\(us\\))",
     [
-      "2048", "640", "512", "40"
+      "2048", "640", "512", "6"
     ]
   ],
 
@@ -894,17 +837,12 @@
 
   "nw-sycl": [
     "(?:Total kernel execution time: )([0-9.]+)",
-    ["16384", "24"]
+    ["16384", "8"]
   ],
 
   "nw-hip": [
     "(?:Total kernel execution time: )([0-9.]+)",
-    ["16384", "24"]
-  ],
-
-  "overlap-hip": [
-    "(?:Avg. time when overlapped using [0-9]+ streams\\t: )([0-9.]+)",
-    []
+    ["16384", "8"]
   ],
 
   "overlap-sycl": [
@@ -945,42 +883,42 @@
 
   "perplexity-hip": [
     "(?:Average kernel execution time: )([0-9.+-e]+)(?: \\(s\\))",
-    ["10000", "50", "100"]
+    ["10000", "50", "10"]
   ],
 
   "perplexity-sycl": [
     "(?:Average kernel execution time: )([0-9.+-e]+)(?: \\(s\\))",
-    ["10000", "50", "100"]
+    ["10000", "50", "10"]
   ],
 
   "pnpoly-hip": [
     "(?:Average kernel execution time \\(pnpoly_opt<64>\\): )([0-9.+-e]+)(?: \\(s\\))",
-    ["100"]
+    ["10"]
   ],
 
   "pnpoly-sycl": [
     "(?:Average kernel execution time \\(pnpoly_opt<64>\\): )([0-9.+-e]+)(?: \\(s\\))",
-    ["100"]
+    ["10"]
   ],
 
   "pool-hip": [
     "(?:Average kernel execution time: )([0-9.+-e]+)(?: \\(s\\))",
-    ["128", "48", "224", "224", "54", "54", "100" ]
+    ["128", "48", "224", "224", "54", "54", "10" ]
   ],
 
   "pool-sycl": [
     "(?:Average kernel execution time: )([0-9.+-e]+)(?: \\(s\\))",
-    ["128", "48", "224", "224", "54", "54", "100" ]
+    ["128", "48", "224", "224", "54", "54", "10" ]
   ],
 
   "present-hip": [
     "(?:Average kernel execution time: )([0-9.+-e]+)(?: \\(us\\))",
-    ["100000", "100"]
+    ["100000", "10"]
   ],
 
   "present-sycl": [
     "(?:Average kernel execution time: )([0-9.+-e]+)(?: \\(us\\))",
-    ["100000", "100"]
+    ["100000", "10"]
   ],
 
   "quicksort-hip": [
@@ -995,32 +933,32 @@
 
   "radixsort-hip": [
     "(?:Average execution time of radixsort: )([0-9.+-e]+)(?: \\(s\\))",
-    ["100"]
+    ["10"]
   ],
 
   "radixsort-sycl": [
     "(?:Average execution time of radixsort: )([0-9.+-e]+)(?: \\(s\\))",
-    ["100"]
+    ["10"]
   ],
 
   "romberg-hip": [
     "(?:Average kernel execution time: )([0-9.+-e]+)(?: \\(s\\))",
-    ["128","64","1000"]
+    ["128","64","5"]
   ],
 
   "romberg-sycl": [
     "(?:Average kernel execution time: )([0-9.+-e]+)(?: \\(s\\))",
-    ["128","64","1000"]
+    ["128","64","5"]
   ],
 
   "rsbench-hip": [
     "(?:Runtime:\\s+)([0-9+-.e]+)",
-    ["-s", "large", "-m", "event"]
+    ["-s", "small", "-m", "event"]
   ],
 
   "rsbench-sycl": [
     "(?:Runtime:\\s+)([0-9+-.e]+)",
-    ["-s", "large", "-m", "event"]
+    ["-s", "small", "-m", "event"]
   ],
 
   "rtm8-hip": [
@@ -1035,32 +973,32 @@
 
   "scan2-hip": [
     "(?:Average execution time of scan kernels: )([0-9.+-e]+)(?: \\(us\\))",
-    ["1000","33554432","256"]
+    ["40","33554432","256"]
   ],
 
   "scan2-sycl": [
     "(?:Average execution time of scan kernels: )([0-9.+-e]+)(?: \\(us\\))",
-    ["1000","33554432","256"]
+    ["40","33554432","256"]
   ],
 
   "scan3-hip": [
     "(?:Average execution time of HIP Thrust exclusive scan: )([0-9.+-e]+)(?: \\(us\\))",
-    ["1000","33554432"]
+    ["40","33554432"]
   ],
 
   "scan3-sycl": [
     "(?:Average execution time of oneDPL exclusive scan: )([0-9.+-e]+)(?: \\(us\\))",
-    ["1000","33554432"]
+    ["40","33554432"]
   ],
 
   "scan-hip": [
     "(?:execution time of scan \\(w/  bank conflicts\\): )([0-9.+-e]+)",
-    ["268435456","100"]
+    ["268435456","10"]
   ],
 
   "scan-sycl": [
     "(?:execution time of scan \\(w/  bank conflicts\\): )([0-9.+-e]+)",
-    ["268435456","100"]
+    ["268435456","10"]
   ],
 
   "sc-hip": [
@@ -1075,52 +1013,52 @@
 
   "shuffle-hip": [
     "(?:Average kernel time \\(subgroup size = 32\\): )([0-9.]+)",
-    ["200000","100"]
+    ["200000","10"]
   ],
 
   "shuffle-sycl": [
     "(?:Average kernel time \\(subgroup size = 32\\): )([0-9.]+)",
-    ["200000","100"]
+    ["200000","10"]
   ],
 
   "snake-hip": [
     "(?:Average kernel time \\(us\\): )([0-9.+-e]+)",
-    ["100", "../snake-cuda/Datasets/ERR240727_1_E2_30000Pairs.txt", "30000", "100"]
+    ["10", "../snake-cuda/Datasets/ERR240727_1_E2_30000Pairs.txt", "30000", "40"]
   ],
 
   "snake-sycl": [
     "(?:Average kernel time \\(us\\): )([0-9.+-e]+)",
-    ["100", "../snake-cuda/Datasets/ERR240727_1_E2_30000Pairs.txt", "30000", "100"]
+    ["10", "../snake-cuda/Datasets/ERR240727_1_E2_30000Pairs.txt", "30000", "40"]
   ],
 
   "sobel-hip": [
     "(?:kernel execution time: )([0-9.+-e]+)",
-    ["../sobel-sycl/SobelFilter_Input.bmp", "100000"]
+    ["../sobel-sycl/SobelFilter_Input.bmp", "10000"]
   ],
 
   "sobel-sycl": [
     "(?:kernel execution time: )([0-9.+-e]+)",
-    ["../sobel-sycl/SobelFilter_Input.bmp", "100000"]
+    ["../sobel-sycl/SobelFilter_Input.bmp", "10000"]
   ],
 
   "softmax-hip": [
     "(?:kernel execution time: )([0-9.+-e]+)",
-    ["100000","784","100"]
+    ["100000","784","10"]
   ],
 
   "softmax-sycl": [
     "(?:kernel execution time: )([0-9.+-e]+)",
-    ["100000","784","100"]
+    ["100000","784","10"]
   ],
 
   "sort-hip": [
     "(?:Average elapsed time per pass )([0-9.+-e]+)",
-    ["3", "100"]
+    ["3", "10"]
   ],
 
   "sort-sycl": [
     "(?:Average elapsed time per pass )([0-9.+-e]+)",
-    ["3", "100"]
+    ["3", "10"]
   ],
 
   "sortKV-hip": [
@@ -1135,42 +1073,42 @@
 
   "ss-hip": [
     "(?:kernel execution time: )([0-9.]+)",
-    ["../ss-sycl/StringSearch_Input.txt", "clEnqueueNDRangeKernel", "20000"]
+    ["../ss-sycl/StringSearch_Input.txt", "clEnqueueNDRangeKernel", "2000"]
   ],
 
   "ss-sycl": [
     "(?:kernel execution time: )([0-9.]+)",
-    ["../ss-sycl/StringSearch_Input.txt", "clEnqueueNDRangeKernel", "20000"]
+    ["../ss-sycl/StringSearch_Input.txt", "clEnqueueNDRangeKernel", "2000"]
   ],
 
   "sssp-hip": [
     "(?:Kernel on Device time \\(ms\\): )([0-9.]+)",
-    ["-g", "120", "-t", "1", "-w", "10", "-r", "100" ]
+    [ "-t", "1", "-w", "10", "-r", "10" ]
   ],
 
   "sssp-sycl": [
     "(?:Kernel on Device time \\(ms\\): )([0-9.]+)",
-    ["-g", "120", "-t", "1", "-w", "10", "-r", "100" ]
+    ["-t", "1", "-w", "10", "-r", "10" ]
   ],
 
   "stddev-hip": [
     "(?:Average execution time of stddev kernels: )([0-9.]+)",
-    ["64000", "15360", "100"]
+    ["64000", "2048", "10"]
   ],
 
   "stddev-sycl": [
     "(?:Average execution time of stddev kernels: )([0-9.]+)",
-    ["64000", "15360", "100"]
+    ["64000", "2048", "10"]
   ],
 
   "stencil1d-hip": [
     "(?:Average kernel execution time: )([0-9.+-e]+)(?: \\(s\\))",
-    ["134217728", "100"]
+    ["134217728", "10"]
   ],
 
   "stencil1d-sycl": [
     "(?:Average kernel execution time: )([0-9.+-e]+)(?: \\(s\\))",
-    ["134217728", "100"]
+    ["134217728", "10"]
   ],
 
   "svd3x3-hip": [
@@ -1185,12 +1123,12 @@
 
   "swish-hip": [
     "(?:Average execution time of Swish kernel: )([0-9.]+)",
-    ["10000000", "100"]
+    ["10000000", "10"]
   ],
 
   "swish-sycl": [
     "(?:Average execution time of Swish kernel: )([0-9.]+)",
-    ["10000000", "100"]
+    ["10000000", "10"]
   ],
 
   "tensorAccessor-hip": [
@@ -1205,7 +1143,7 @@
 
   "tensorT-hip": [
     "(?:Average kernel execution time: )([0-9.+-e]+)(?: \\(ms\\))",
-    ["100"]
+    ["10"]
   ],
 
   "tensorT-sycl": [
@@ -1225,22 +1163,22 @@
 
   "tsa-hip": [
     "(?:Average kernel execution time: )([0-9.+-e]+)(?: \\(us\\))",
-    ["1024", "1024", "100"]
+    ["1024", "1024", "10"]
   ],
 
   "tsa-sycl": [
     "(?:Average kernel execution time: )([0-9.+-e]+)(?: \\(us\\))",
-    ["1024", "1024", "100"]
+    ["1024", "1024", "10"]
   ],
 
   "urng-hip": [
     "(?:Average kernel execution time: )([0-9.+-e]+)(?: \\(us\\))",
-    ["../urng-sycl/URNG_Input.bmp", "16", "16", "100"]
+    ["../urng-sycl/URNG_Input.bmp", "16", "16", "10"]
   ],
 
   "urng-sycl": [
     "(?:Average kernel execution time: )([0-9.+-e]+)(?: \\(us\\))",
-    ["../urng-sycl/URNG_Input.bmp", "16", "16", "100"]
+    ["../urng-sycl/URNG_Input.bmp", "16", "16", "10"]
   ],
 
   "vanGenuchten-hip": [
@@ -1249,7 +1187,7 @@
       "256",
       "256",
       "256",
-      "100"
+      "10"
     ]
   ],
 
@@ -1259,7 +1197,7 @@
       "256",
       "256",
       "256",
-      "100"
+      "10"
     ]
   ],
 
