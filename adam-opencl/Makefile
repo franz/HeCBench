@@ -54,7 +54,9 @@ endif
 # Optimization Flags
 ifeq ($(OPTIMIZE),yes)
   CFLAGS += -O3
-  CL_OPTS += -cl-fast-relaxed-math
+  # nvcc --use_fast_math: fast div/sqrt/transcendentals, FMA contraction;
+  # unlike -cl-fast-relaxed-math this does not assume finite math
+  CL_OPTS += -cl-unsafe-math-optimizations -cl-mad-enable
 endif
 
 CFLAGS += -DOCL_BUILD_OPTIONS='"$(strip $(CL_OPTS))"'
