@@ -1,32 +1,87 @@
-include ../../common/make.config
+#===============================================================================
+# User Options
+#===============================================================================
 
-SRC = bfs.cpp timer.cc
+# Compiler can be set below, or via environment variable
+CXX       = g++
+OPTIMIZE  = yes
+DEBUG     = no
 
-EXE = main
+# OpenCL headers / library
+OPENCL_INC = /usr/include
+OPENCL_LIB = 
 
-$(EXE): $(SRC)
-	$(CXX) $(CXX_FLAGS) -fopenmp $(SRC) -o $(EXE) $(OCL_CPPFLAGS) $(OCL_LDFLAGS)
+# Toolchain for compiling the OpenCL C kernels to SPIR-V
+LLVM_VERSION = 21
+CLANG        = clang-$(LLVM_VERSION)
+LLVM_SPIRV   = llvm-spirv-$(LLVM_VERSION)
+SPIRV_FLAGS  = 
 
-profile:$(SRC)
-	$(CXX) $(CXX_FLAGS) -fopenmp $(SRC) -o $(EXE) $(OCL_CPPFLAGS) $(OCL_LDFLAGS) -D PROFILING
+#===============================================================================
+# Program name & source code list
+#===============================================================================
 
-release:$(SRC)
-	$(CXX) $(CXX_FLAGS) -fopenmp $(SRC) -o $(EXE) $(OCL_CPPFLAGS) $(OCL_LDFLAGS)
+program = main
 
-errmsg:$(SRC)
-	$(CXX) $(CXX_FLAGS) -fopenmp $(SRC) -o $(EXE) $(OCL_CPPFLAGS) $(OCL_LDFLAGS) -D ERRMSG PTX_MSG
+source = bfs.cpp
 
-ptx:$(SRC)
-	$(CXX) $(CXX_FLAGS) -fopenmp $(SRC) -o $(EXE) $(OCL_CPPFLAGS) $(OCL_LDFLAGS) -D PTX_MSG
+kernels = kernels.cl
 
-res:$(SRC)
-	$(CXX) $(CXX_FLAGS) -fopenmp $(SRC) -o $(EXE) $(OCL_CPPFLAGS) $(OCL_LDFLAGS) -D RES_MSG
+spirv = $(kernels:.cl=.spv)
 
-debug: $(SRC)
-	$(CXX) $(CXX_FLAGS) $(SRC) -o $(EXE) $(OCL_CPPFLAGS) $(OCL_LDFLAGS)
+obj = $(source:.cpp=.o)
 
-run:
-	./$(EXE)
+#===============================================================================
+# Sets Flags
+#===============================================================================
 
-clean: $(SRC)
-	rm -f $(EXE) $(EXE).linkinfo result*
+# OpenCL C build options (used by clBuildProgram and for SPIR-V generation)
+CL_OPTS = 
+
+# Standard Flags
+CFLAGS := $(EXTRA_CFLAGS) -std=c++14 -Wall -I../include -I../bfs-sycl -I$(OPENCL_INC)
+
+# Linker Flags
+LDFLAGS = $(if $(OPENCL_LIB),-L$(OPENCL_LIB)) -lOpenCL
+
+# Debug Flags
+ifeq ($(DEBUG),yes)
+  CFLAGS += -g -DDEBUG
+  LDFLAGS  += -g
+endif
+
+# Optimization Flags
+ifeq ($(OPTIMIZE),yes)
+  CFLAGS += -O3
+endif
+
+CFLAGS += -DOCL_BUILD_OPTIONS='"$(strip $(CL_OPTS))"'
+
+#===============================================================================
+# Targets to Build
+#===============================================================================
+
+all: $(program) $(spirv)
+
+$(program): $(obj) Makefile
+	$(CXX) $(CFLAGS) $(obj) -o $@ $(LDFLAGS)
+
+%.o: %.cpp ../include/ocl_common.h ../bfs-sycl/util.h Makefile
+	$(CXX) $(CFLAGS) -c $< -o $@
+
+%.spv: %.cl Makefile
+	$(CLANG) -cl-std=CL1.2 -target spir64-unknown-unknown -O2 \
+	  -Xclang -finclude-default-header $(CL_OPTS) -c -emit-llvm $< -o $*.bc
+	$(LLVM_SPIRV) $(SPIRV_FLAGS) $*.bc -o $@
+	rm -f $*.bc
+
+clean:
+	rm -rf $(program) $(obj) $(spirv)
+
+run: $(program) $(spirv)
+	./$(program) ../data/bfs/graph1MW_6.txt
+
+run-spirv: $(program) $(spirv)
+	./$(program) --spirv ../data/bfs/graph1MW_6.txt
+
+.PHONY: all clean run run-spirv

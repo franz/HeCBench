@@ -1,3 +1,2 @@
 #!/bin/bash
-#./bfs ../../data/bfs/graph1MW_6.txt
-./main "$@"
+./main ../data/bfs/graph1MW_6.txt
