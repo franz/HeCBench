@@ -90,7 +90,9 @@ int main(int argc, char* argv[]) {
   float r_distance = hausdorff_distance(h_Apoints, h_Bpoints, num_Apoints, num_Bpoints);
   float t_distance = std::max(h_distance[0], h_distance[1]);
 
-  bool error = (fabsf(t_distance - r_distance)) > 1e-3f;
+  // the results are squared distances (~5e-5 at the default size), so
+  // an absolute tolerance would accept almost anything; use a relative one
+  bool error = fabsf(t_distance - r_distance) > 1e-5f * r_distance;
   printf("%s\n", error ? "FAIL" : "PASS");
   
   free(h_Apoints);
