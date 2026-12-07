@@ -49,7 +49,7 @@ void BezierGPU(__global const XYZ *inp, __global XYZ *outp, const int NI, const 
   FLOAT   mui, muj, bi, bj;
 
   i = get_local_size(0) * get_group_id(0) + get_local_id(0);
-  if (i > RESOLUTIONI) return;
+  if (i >= RESOLUTIONI) return;
 
   mui = i / (FLOAT)(RESOLUTIONI - 1);
   for(j = 0; j < RESOLUTIONJ; j++) {

@@ -222,7 +222,7 @@ void BezierGPU(const XYZ *inp, XYZ *outp, const int NI, const int NJ, const int 
   FLOAT   mui, muj, bi, bj;
 
   i = blockDim.x * blockIdx.x + threadIdx.x;
-  if (i > RESOLUTIONI) return;
+  if (i >= RESOLUTIONI) return;
 
   mui = i / (FLOAT)(RESOLUTIONI - 1);
   for(j = 0; j < RESOLUTIONJ; j++) {
