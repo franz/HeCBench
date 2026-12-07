@@ -12,15 +12,11 @@ float2;
 
 inline float hd (const float2 ap, const float2 bp);
 
-int cmpfunc (const void * a, const void * b) {
-   return ( *(float*)a - *(float*)b ) > 0.f ? 1 : 0;
-}
-
 float computeDirDistance(const float2 Apoints[],
                          const float2 Bpoints[],
                          int numA, int numB)
 {
-  float *disA = (float*) malloc (sizeof(float) * numA);
+  float dis = -1.f;
 
   for (int i = 0; i < numA; i++)
   {
@@ -30,12 +26,8 @@ float computeDirDistance(const float2 Apoints[],
       float t = hd(Apoints[i], Bpoints[j]);
       d = std::min(t, d);
     }
-    disA[i] = d;
+    dis = std::max(dis, d);
   }
-  qsort(disA, numA, sizeof(float), cmpfunc);
-  float dis = disA[numA - 1];
-
-  free(disA);
   return dis;
 }
 
