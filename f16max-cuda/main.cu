@@ -43,11 +43,13 @@ void hmax(T const *__restrict__ const a,
 
 void generateInput(half2 * a, size_t size)
 {
+  // integers in [-65504, 65504]: all finite in half precision (65504 is
+  // the largest finite half), with both signs
   for (size_t i = 0; i < size; ++i)
   {
     half2 temp;
-    temp.x = static_cast<float>(rand() % 922021);
-    temp.y = static_cast<float>(rand() % 922021);
+    temp.x = static_cast<float>(rand() % 131009 - 65504);
+    temp.y = static_cast<float>(rand() % 131009 - 65504);
     a[i] = temp;
   }
 }
@@ -112,7 +114,7 @@ int main(int argc, char *argv[])
     float2 fr = __half22float2(r[i]);
     float x = fmaxf(fa.x, fb.x);
     float y = fmaxf(fa.y, fb.y);
-    if (fabsf(fr.x - x) > 1e-3 || fabsf(fr.y - y) > 1e-3) {
+    if (fr.x != x || fr.y != y) {
       ok = false;
       break;
     }
@@ -147,7 +149,7 @@ int main(int argc, char *argv[])
     float2 fr = __half22float2(r[i]);
     float x = fmaxf(fa.x, fb.x);
     float y = fmaxf(fa.y, fb.y);
-    if (fabsf(fr.x - x) > 1e-3 || fabsf(fr.y - y) > 1e-3) {
+    if (fr.x != x || fr.y != y) {
       ok = false;
       break;
     }
