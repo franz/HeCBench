@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <string.h>
 #include <chrono>
 #include <omp.h>
 
@@ -108,6 +109,11 @@ void chemv_gpu(float alpha_re, float alpha_im, float beta_re, float beta_im,
                struct ComplexFloat AT[AT_SIZE], struct ComplexFloat X[X_SIZE],
                struct ComplexFloat Y[Y_SIZE])
 {
+  // keep the original Y: on a host or shared-memory device the timed loops
+  // modify Y in place
+  struct ComplexFloat Y_orig[Y_SIZE];
+  memcpy(Y_orig, Y, Y_SIZE * sizeof(struct ComplexFloat));
+
   #pragma omp target data map(to: AT[0:AT_SIZE], X[0:X_SIZE]) \
                           map(tofrom: Y[0:Y_SIZE])
   {
@@ -122,6 +128,14 @@ void chemv_gpu(float alpha_re, float alpha_im, float beta_re, float beta_im,
     auto end = std::chrono::steady_clock::now();
     auto time = std::chrono::duration_cast<std::chrono::nanoseconds>(end - start).count();
     printf("Average execution time of chemv kernels: %f (us)\n", (time * 1e-3f) / REPEAT);
+
+    // Verification: the timed loops apply kernel0/kernel1 REPEAT times, which
+    // makes Y overflow; recompute one chemv (one launch of each kernel) from the
+    // original Y, matching the CPU reference.
+    memcpy(Y, Y_orig, Y_SIZE * sizeof(struct ComplexFloat));
+    #pragma omp target update to(Y[0:Y_SIZE])
+    kernel0(AT, X, Y, alpha_im, alpha_re, beta_im, beta_re);
+    kernel1(AT, X, Y, alpha_im, alpha_re);
   }
 }
 
@@ -148,9 +162,18 @@ int main() {
   chemv_cpu(alpha_re, alpha_im, beta_re, beta_im, AT, X, Y_cpu);
   chemv_gpu(alpha_re, alpha_im, beta_re, beta_im, AT, X, Y_gpu);
 
+  // normwise tolerance: the results are up to ~3e8 and some elements come
+  // from cancellation of such large terms, so float rounding differences
+  // exceed an absolute 1e-3; compare against the largest result magnitude
+  float y_max = 0;
   for (int i = 0; i < N; i++)
-    if ((fabs(Y_cpu[i * INCY + 0].Re - Y_gpu[i * INCY + 0].Re) > 1e-3) ||
-        (fabs(Y_cpu[i * INCY + 0].Im - Y_gpu[i * INCY + 0].Im) > 1e-3))
+    y_max = fmaxf(y_max, fmaxf(fabsf(Y_cpu[i * INCY + 0].Re),
+                               fabsf(Y_cpu[i * INCY + 0].Im)));
+  const float tol = 1e-5f * y_max + 1e-3f;
+
+  for (int i = 0; i < N; i++)
+    if ((fabs(Y_cpu[i * INCY + 0].Re - Y_gpu[i * INCY + 0].Re) > tol) ||
+        (fabs(Y_cpu[i * INCY + 0].Im - Y_gpu[i * INCY + 0].Im) > tol))
     {
       printf("%d %f %f\n", i, Y_cpu[i * INCY + 0].Re,Y_gpu[i * INCY + 0].Re);
       printf("FAILED\n");

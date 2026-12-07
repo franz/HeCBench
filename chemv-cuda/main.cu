@@ -137,6 +137,13 @@ void chemv_gpu(float alpha_re, float alpha_im, float beta_re, float beta_im,
   auto time = std::chrono::duration_cast<std::chrono::nanoseconds>(end - start).count();
   printf("Average execution time of chemv kernels: %f (us)\n", (time * 1e-3f) / REPEAT);
 
+  // Verification: the timed loops apply kernel0/kernel1 REPEAT times, which
+  // makes Y overflow; recompute one chemv (one launch of each kernel) from the
+  // original Y, matching the CPU reference.
+  cudaMemcpy(dev_Y, Y, Y_SIZE * sizeof(struct ComplexFloat), cudaMemcpyHostToDevice);
+  kernel0 <<< k0_dimGrid, k0_dimBlock >>> (dev_AT, dev_X, dev_Y, alpha_im, alpha_re, beta_im, beta_re);
+  kernel1 <<< k1_dimGrid, k1_dimBlock >>> (dev_AT, dev_X, dev_Y, alpha_im, alpha_re);
+
   cudaMemcpy(Y, dev_Y, Y_SIZE * sizeof(struct ComplexFloat), cudaMemcpyDeviceToHost);
   cudaFree(dev_AT);
   cudaFree(dev_X);
@@ -166,9 +173,18 @@ int main() {
   chemv_cpu(alpha_re, alpha_im, beta_re, beta_im, AT, X, Y_cpu);
   chemv_gpu(alpha_re, alpha_im, beta_re, beta_im, AT, X, Y_gpu);
 
+  // normwise tolerance: the results are up to ~3e8 and some elements come
+  // from cancellation of such large terms, so float rounding differences
+  // exceed an absolute 1e-3; compare against the largest result magnitude
+  float y_max = 0;
   for (int i = 0; i < N; i++)
-    if ((fabs(Y_cpu[i * INCY + 0].Re - Y_gpu[i * INCY + 0].Re) > 1e-3) ||
-        (fabs(Y_cpu[i * INCY + 0].Im - Y_gpu[i * INCY + 0].Im) > 1e-3))
+    y_max = fmaxf(y_max, fmaxf(fabsf(Y_cpu[i * INCY + 0].Re),
+                               fabsf(Y_cpu[i * INCY + 0].Im)));
+  const float tol = 1e-5f * y_max + 1e-3f;
+
+  for (int i = 0; i < N; i++)
+    if ((fabs(Y_cpu[i * INCY + 0].Re - Y_gpu[i * INCY + 0].Re) > tol) ||
+        (fabs(Y_cpu[i * INCY + 0].Im - Y_gpu[i * INCY + 0].Im) > tol))
     {
       printf("%d %f %f\n", i, Y_cpu[i * INCY + 0].Re,Y_gpu[i * INCY + 0].Re);
       printf("FAILED\n");
