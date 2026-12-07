@@ -33,8 +33,11 @@ void entropy(
     total = 1;
   } else {
     for(int k = 0; k < 16; k++) {
-      float p = native_divide((float)count[k], (float)total);
-      entropy -= p * log2(p);
+      // empty bins contribute 0 (0 * log2(0) would be NaN)
+      if (count[k] > 0) {
+        float p = native_divide((float)count[k], (float)total);
+        entropy -= p * log2(p);
+      }
     }
   }
 

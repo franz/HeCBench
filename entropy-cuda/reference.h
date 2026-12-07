@@ -28,8 +28,11 @@ void reference (
 
       float s = 0;
       for(int k = 0; k < 16; k++) {
-        float p = (float)count[k] / total;
-        s -= p * log2f(p);
+        // empty bins contribute 0 (0 * log2(0) would be NaN)
+        if (count[k] > 0) {
+          float p = (float)count[k] / total;
+          s -= p * log2f(p);
+        }
       }
 
       entropy[y * width + x] = s;

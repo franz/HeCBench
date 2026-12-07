@@ -19,6 +19,7 @@ int main(int argc, char* argv[]) {
   char* input = (char*) malloc (input_bytes);
   float* output = (float*) malloc (output_bytes);
   float* output_ref = (float*) malloc (output_bytes);
+  float* output_base = (float*) malloc (output_bytes); // baseline kernel output
 
   srand(123);
   for (int i = 0; i < height; i++)
@@ -73,8 +74,11 @@ int main(int argc, char* argv[]) {
           total = 1;
         } else {
           for(int k = 0; k < 16; k++) {
-            float p = sycl::native::divide((float)count[k], (float)total);
-            entropy -= p * sycl::log2(p);
+            // empty bins contribute 0 (0 * log2(0) would be NaN)
+            if (count[k] > 0) {
+              float p = sycl::native::divide((float)count[k], (float)total);
+              entropy -= p * sycl::log2(p);
+            }
           }
         }
 
@@ -87,6 +91,9 @@ int main(int argc, char* argv[]) {
   auto end = std::chrono::steady_clock::now();
   auto time = std::chrono::duration_cast<std::chrono::nanoseconds>(end - start).count();
   printf("Average kernel (baseline) execution time %f (s)\n", (time * 1e-9f) / repeat);
+
+  // save the baseline kernel output for verification
+  q.memcpy(output_base, d_output, output_bytes).wait();
 
   float logTable[26];
   for (int i = 0; i <= 25; i++) logTable[i] = i <= 1 ? 0 : i*log2f(i);
@@ -145,20 +152,28 @@ int main(int argc, char* argv[]) {
   // verify
   reference(output_ref, input, height, width);
 
+  // verify the outputs of both kernels
   bool ok = true;
-  for (int i = 0; i < height; i++) {
-    for (int j = 0; j < width; j++) {
-      if (fabsf(output[i * width + j] - output_ref[i * width + j]) > 1e-3f) {
-        ok = false; 
-        break;
+  const char *failed = "";
+  for (int v = 0; v < 2 && ok; v++) {
+    const float *out = (v == 0) ? output_base : output;
+    for (int i = 0; i < height; i++) {
+      for (int j = 0; j < width; j++) {
+        if (fabsf(out[i * width + j] - output_ref[i * width + j]) > 1e-3f) {
+          ok = false;
+          failed = (v == 0) ? "baseline" : "optimized";
+          break;
+        }
       }
+      if (!ok) break;
     }
-    if (!ok) break;
   }
+  if (!ok) printf("Mismatch in the output of the %s kernel\n", failed);
   printf("%s\n", ok ? "PASS" : "FAIL");
  
   free(input);
   free(output);
+  free(output_base);
   free(output_ref);
   return ok ? 0 : 1;
 }
