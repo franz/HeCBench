@@ -180,38 +180,46 @@ int main(int argc, char **argv) {
             lmem[1] = h_head[0]++;
           }
 #pragma omp barrier
+          // Each thread works on private copies of the shared values; thread 0
+          // only overwrites lmem[] after a barrier guarantees that all threads
+          // have read the previous value (otherwise threads could take
+          // different paths around the barriers).
+          int row = lmem[1];
 
-          while(lmem[1] < m) {
-            int next_in_cycle = (lmem[1] * A) - m * (lmem[1] / B);
-            if(next_in_cycle == lmem[1]) {
+          while(row < m) {
+            int next_in_cycle = (row * A) - m * (row / B);
+            if(next_in_cycle == row) {
+#pragma omp barrier
               if(tid == 0) {// Dynamic fetch
 #pragma omp atomic capture
                 lmem[1] = h_head[0]++;
               }
 #pragma omp barrier
+              row = lmem[1];
               continue;
             }
             FP   data1, data2, data3, data4;
             int i = tid;
             if(i < b)
-              data1 = h_in_out[lmem[1] * b + i];
+              data1 = h_in_out[row * b + i];
             i += omp_get_num_threads();
             if(i < b)
-              data2 = h_in_out[lmem[1] * b + i];
+              data2 = h_in_out[row * b + i];
             i += omp_get_num_threads();
             if(i < b)
-              data3 = h_in_out[lmem[1] * b + i];
+              data3 = h_in_out[row * b + i];
             i += omp_get_num_threads();
             if(i < b)
               data4 = omp_get_num_threads();
 
             if(tid == 0) {
 #pragma omp atomic read
-              lmem[0] = h_finished[lmem[1]];
+              lmem[0] = h_finished[row];
             }
 #pragma omp barrier
+            int done = lmem[0];
 
-            for(; lmem[0] == 0; next_in_cycle = (next_in_cycle * A) - m * (next_in_cycle / B)) {
+            for(; done == 0; next_in_cycle = (next_in_cycle * A) - m * (next_in_cycle / B)) {
               FP backup1, backup2, backup3, backup4;
               i = tid;
               if(i < b)
@@ -226,6 +234,7 @@ int main(int argc, char **argv) {
               if(i < b)
                 backup4 = h_in_out[next_in_cycle * b + i];
 
+#pragma omp barrier
               if(tid == 0) {
 #pragma omp atomic capture
                 {
@@ -234,8 +243,9 @@ int main(int argc, char **argv) {
                 }
               }
 #pragma omp barrier
+              done = lmem[0];
 
-              if(!lmem[0]) {
+              if(!done) {
                 i = tid;
                 if(i < b)
                   h_in_out[next_in_cycle * b + i] = data1;
@@ -263,11 +273,13 @@ int main(int argc, char **argv) {
                 data4 = backup4;
             }
 
+#pragma omp barrier
             if(tid == 0) { // Dynamic fetch
 #pragma omp atomic capture
               lmem[1] = h_head[0]++;
             }
 #pragma omp barrier
+            row = lmem[1];
           }
         }
       }

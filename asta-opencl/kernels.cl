@@ -54,36 +54,44 @@ __kernel void PTTWAC_soa_asta(const int A,
   if(tid == 0) // Dynamic fetch
     lmem[1] = atomic_add(&head[0], 1);
   barrier(CLK_LOCAL_MEM_FENCE);
+  // Each thread works on private copies of the shared values; thread 0
+  // only overwrites lmem[] after a barrier guarantees that all threads have
+  // read the previous value (otherwise threads could take different paths
+  // around the barriers).
+  int row = lmem[1];
 
-  while(lmem[1] < m) {
-    int next_in_cycle = (lmem[1] * A) - m * (lmem[1] / B);
-    if(next_in_cycle == lmem[1]) {
+  while(row < m) {
+    int next_in_cycle = (row * A) - m * (row / B);
+    if(next_in_cycle == row) {
+      barrier(CLK_LOCAL_MEM_FENCE);
       if(tid == 0) // Dynamic fetch
         lmem[1] = atomic_add(&head[0], 1);
       barrier(CLK_LOCAL_MEM_FENCE);
+      row = lmem[1];
       continue;
     }
     T   data1, data2, data3, data4;
     int i = tid;
     if(i < b)
-      data1 = input[lmem[1] * b + i];
+      data1 = input[row * b + i];
     i += bdim;
     if(i < b)
-      data2 = input[lmem[1] * b + i];
+      data2 = input[row * b + i];
     i += bdim;
     if(i < b)
-      data3 = input[lmem[1] * b + i];
+      data3 = input[row * b + i];
     i += bdim;
     if(i < b)
-      data4 = input[lmem[1] * b + i];
+      data4 = input[row * b + i];
 
     if(tid == 0) {
       //make sure the read is not cached
-      lmem[0] = atomic_add(&finished[lmem[1]], 0);
+      lmem[0] = atomic_add(&finished[row], 0);
     }
     barrier(CLK_LOCAL_MEM_FENCE);
+    int done = lmem[0];
 
-    for(; lmem[0] == 0; next_in_cycle = (next_in_cycle * A) - m * (next_in_cycle / B)) {
+    for(; done == 0; next_in_cycle = (next_in_cycle * A) - m * (next_in_cycle / B)) {
       T backup1, backup2, backup3, backup4;
       i = tid;
       if(i < b)
@@ -98,12 +106,14 @@ __kernel void PTTWAC_soa_asta(const int A,
       if(i < b)
         backup4 = input[next_in_cycle * b + i];
 
+      barrier(CLK_LOCAL_MEM_FENCE);
       if(tid == 0) {
         lmem[0] = atomic_xchg(&finished[next_in_cycle], (int)1);
       }
       barrier(CLK_LOCAL_MEM_FENCE);
+      done = lmem[0];
 
-      if(!lmem[0]) {
+      if(!done) {
         i = tid;
         if(i < b)
           input[next_in_cycle * b + i] = data1;
@@ -131,8 +141,10 @@ __kernel void PTTWAC_soa_asta(const int A,
         data4 = backup4;
     }
 
+    barrier(CLK_LOCAL_MEM_FENCE);
     if(tid == 0) // Dynamic fetch
       lmem[1] = atomic_add(&head[0], 1);
     barrier(CLK_LOCAL_MEM_FENCE);
+    row = lmem[1];
   }
 }
