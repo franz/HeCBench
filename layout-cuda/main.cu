@@ -160,6 +160,9 @@ int main(int argc, char * argv[])
 
   cudaMemcpy(inputBuffer, data, inputSize, cudaMemcpyHostToDevice);
 
+  // clear the AoS results so that they cannot pass the SoA check
+  cudaMemset(outputBuffer, 0, outputSize);
+
   cudaDeviceSynchronize();
   start = std::chrono::steady_clock::now();
 
@@ -174,6 +177,7 @@ int main(int argc, char * argv[])
 
   cudaMemcpy(deviceResult, outputBuffer, outputSize, cudaMemcpyDeviceToHost);
 
+  fail = false;
   for(int i = 0; i < treeNumber; i++)
   {
     if(deviceResult[i] != reference[i])

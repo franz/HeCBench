@@ -168,6 +168,9 @@ int main(int argc, char * argv[])
 
   q.memcpy(inputBuffer, data, inputSize).wait();
 
+  // clear the AoS results so that they cannot pass the SoA check
+  q.memset(outputBuffer, 0, outputSize).wait();
+
   start = std::chrono::steady_clock::now();
 
   for (int i = 0; i < iterations; i++) {

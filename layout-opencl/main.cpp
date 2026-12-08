@@ -130,6 +130,12 @@ int main(int argc, char * argv[])
 
   OCL_CHECK(clEnqueueWriteBuffer(env.queue, inputBuffer, CL_TRUE, 0, inputSize, data, 0, NULL, NULL));
 
+  // clear the AoS results so that they cannot pass the SoA check
+  {
+    cl_int zero = 0;
+    OCL_CHECK(clEnqueueFillBuffer(env.queue, outputBuffer, &zero, sizeof(zero), 0, outputSize, 0, NULL, NULL));
+  }
+
   OCL_CHECK(clFinish(env.queue));
   start = std::chrono::steady_clock::now();
 
@@ -144,6 +150,7 @@ int main(int argc, char * argv[])
 
   OCL_CHECK(clEnqueueReadBuffer(env.queue, outputBuffer, CL_TRUE, 0, outputSize, deviceResult, 0, NULL, NULL));
 
+  fail = false;
   for(int i = 0; i < treeNumber; i++)
   {
     if(deviceResult[i] != reference[i])

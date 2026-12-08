@@ -162,6 +162,9 @@ int main(int argc, char * argv[])
 
   hipMemcpy(inputBuffer, data, inputSize, hipMemcpyHostToDevice);
 
+  // clear the AoS results so that they cannot pass the SoA check
+  hipMemset(outputBuffer, 0, outputSize);
+
   hipDeviceSynchronize();
   start = std::chrono::steady_clock::now();
 

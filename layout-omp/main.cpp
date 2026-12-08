@@ -135,6 +135,10 @@ int main(int argc, char * argv[])
 
   #pragma omp target update to (data[0:elements])
 
+  // clear the AoS results so that they cannot pass the SoA check
+  memset(output, 0, outputSize);
+  #pragma omp target update to (output[0:treeNumber])
+
   ApplesOnTrees *applesOnTrees = (ApplesOnTrees*) data;
 
   start = std::chrono::steady_clock::now();
@@ -159,6 +163,7 @@ int main(int argc, char * argv[])
 
   #pragma omp target update from (output[0:treeNumber])
 
+  fail = false;
   for(int i=0; i< treeNumber; i++)
   {
     if(output[i] != reference[i])
