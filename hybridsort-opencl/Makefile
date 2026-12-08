@@ -53,14 +53,6 @@ endif
 CFLAGS += -DOCL_BUILD_OPTIONS='"$(strip $(CL_OPTS))"'
 
 
-ifdef OUTPUT
-override OUTPUT = -DOUTPUT
-endif
-
-ifdef TIMER
-override TIMER = -DTIMER
-endif
-
 #===============================================================================
 # Targets to Build
 #===============================================================================
@@ -68,7 +60,7 @@ endif
 all: $(program) $(spirv)
 
 $(program): hybridsort.o bucketsort.o mergesort.o Makefile
-	$(CXX) $(CFLAGS) -o $(program) $(VERIFY) $(OUTPUT) $(TIMER) \
+	$(CXX) $(CFLAGS) -o $(program) \
 		hybridsort.o bucketsort.o mergesort.o $(LDFLAGS)
 
 hybridsort.o: hybridsort.cpp bucketsort.h mergesort.h ../include/ocl_common.h Makefile

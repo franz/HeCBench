@@ -16,7 +16,6 @@
 #include "bucketsort.h"
 #include "mergesort.h"
 #include <time.h>
-#define TIMER 
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -118,7 +117,6 @@ int main(int argc, char** argv)
   clock_t mergesort_diff = clock() - mergesort_start;
   gpu_odata = (float*)mergeresult;
 
-#ifdef TIMER
   float bucketsort_msec = bucketsort_diff * 1000 / CLOCKS_PER_SEC;
   float mergesort_msec = mergesort_diff * 1000 / CLOCKS_PER_SEC;
 
@@ -126,7 +124,6 @@ int main(int argc, char** argv)
   printf("GPU execution time: %0.3f ms  \n", bucketsort_msec+mergesort_msec);
   printf("  --Bucketsort execution time: %0.3f ms \n", bucketsort_msec);
   printf("  --Mergesort execution time: %0.3f ms \n", mergesort_msec);
-#endif
 
 
   // always verifiy
@@ -151,17 +148,6 @@ int main(int argc, char** argv)
   }
   if(count == 0) printf("PASSED.\n");
   else printf("FAILED.\n");
-
-#ifdef OUTPUT
-  FILE *tp1;
-  const char filename3[]="./hybridoutput.txt";
-  tp1 = fopen(filename3,"w");
-  for(int i = 0; i < SIZE; i++) {
-    fprintf(tp1,"%f ",cpu_idata[i]);
-  }
-
-  fclose(tp1);
-#endif
 
   free(cpu_idata);
   free(cpu_odata);

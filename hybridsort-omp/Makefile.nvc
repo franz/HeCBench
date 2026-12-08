@@ -28,20 +28,8 @@ else
 endif
 
 
-ifdef VERIFY
-override VERIFY = -DVERIFY
-endif
-
-ifdef OUTPUT
-override OUTPUT = -DOUTPUT
-endif
-
-ifdef TIMER
-override TIMER = -DTIMER
-endif
-
 hybridsort: hybridsort.o bucketsort.o mergesort.o
-	$(CC) $(CFLAGS) -o hybridsort $(VERIFY) $(OUTPUT) $(TIMER) \
+	$(CC) $(CFLAGS) -o hybridsort \
 		hybridsort.o \
 		bucketsort.o \
                 mergesort.o \
