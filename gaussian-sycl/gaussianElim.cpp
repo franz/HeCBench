@@ -79,6 +79,10 @@ int main(int argc, char *argv[]) {
   if(size < 1)
   {
     fp = fopen(filename, "r");
+    if (fp == NULL) {
+      printf("Error opening file: %s\n", filename);
+      return 1;
+    }
     fscanf(fp, "%d", &size);
 
     a = (float *) malloc(size * size * sizeof(float));
@@ -264,6 +268,7 @@ int parseCommandline(int argc, char *argv[], char* filename,
 {
   int i;
   if (argc < 2) return 1; // error
+  filename[0] = '\0';
   // strncpy(filename,argv[1],100);
   char flag;
 
@@ -272,13 +277,14 @@ int parseCommandline(int argc, char *argv[], char* filename,
       flag = argv[i][1];
       switch (flag) {
         case 's': // matrix size
-          i++;
+          if (++i >= argc) return 1; // missing value
           *size = atoi(argv[i]);
           printf("Create matrices internally, size = %d \n", *size);
           break;
         case 'f': // file name
-          i++;
-          strncpy(filename,argv[i],100);
+          if (++i >= argc) return 1; // missing value
+          strncpy(filename,argv[i],199);
+          filename[199] = '\0';
           printf("Read file from %s \n", filename);
           break;
         case 'h': // help
@@ -292,6 +298,7 @@ int parseCommandline(int argc, char *argv[], char* filename,
       }
     }
   }
+  if (*size < 1 && filename[0] == '\0') return 1; // neither -s nor -f given
   return 0;
 }
 
