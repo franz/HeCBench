@@ -380,14 +380,16 @@ int main( int argc, char** argv )
       }
     } // step
 
-    P* tmp = vo;
-    vo = vi;
-    vi = tmp;
+    // the next iteration reads this iteration's output (the sweep maps its
+    // input to itself); the host vi keeps the original input for verification
+    cl_mem d_tmp = d_vo;
+    d_vo = d_vi;
+    d_vi = d_tmp;
   }
   double t2 = get_time();
   double time = t2 - t1;
 
-  // Verification (input and output vectors are equal) 
+  // Verification (the output of the last iteration equals the original input)
   P normsq = (P)0;
   P normsqdiff = (P)0;
   for (size_t i = 0; i < Dimensions_size_state( dims, NU ); i++) {

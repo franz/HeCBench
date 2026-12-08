@@ -167,6 +167,11 @@ int main( int argc, char** argv )
 #endif
 
 
+  // keep the original input for verification (vi and vo are swapped
+  // after every iteration below, so vi does not keep it)
+  P* v_ref = (P*) malloc( n );
+  memcpy(v_ref, vi, n);
+
   P* vo = (P*) malloc( n );
 
 
@@ -435,6 +440,8 @@ int main( int argc, char** argv )
       }
     } // step
 
+    // the next iteration reads this iteration's output (the sweep maps its
+    // input to itself); after the swap, vi holds the latest output
     P* tmp = vo;
     vo = vi;
     vi = tmp;
@@ -444,12 +451,12 @@ int main( int argc, char** argv )
   time = t2 - t1;
 }
 
-  // Verification (input and output vectors are equal) 
+  // Verification (the output of the last iteration equals the original input)
   P normsq = (P)0;
   P normsqdiff = (P)0;
   for (size_t i = 0; i < Dimensions_size_state( dims, NU ); i++) {
-    normsq += vo[i] * vo[i];
-    normsqdiff += (vi[i] - vo[i]) * (vi[i] - vo[i]);
+    normsq += vi[i] * vi[i];
+    normsqdiff += (v_ref[i] - vi[i]) * (v_ref[i] - vi[i]);
   }
   double flops = niterations *
     ( Dimensions_size_state( dims, NU ) * NOCTANT * 2. * dims.na
@@ -473,6 +480,7 @@ int main( int argc, char** argv )
   Arguments_destroy( &args );
 
   free(vi);
+  free(v_ref);
   free(vo);
   free(m_from_a);
   free(a_from_m);
