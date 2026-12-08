@@ -144,7 +144,10 @@ void eval(const int64_t nframe,
   q.wait();
 
   bool ok = true;
-  if (fabs(h_output - r_output) > 1e-1 || fabs(h_total_weight - r_total_weight) > 1e-1) {
+  // the results agree with the reference to ~1e-6 (relative); an absolute
+  // tolerance of 1e-1 accepted visibly wrong losses (the output is ~0.2)
+  if (fabs(h_output - r_output) > 1e-4 * fabs(r_output) + 1e-5 ||
+      fabs(h_total_weight - r_total_weight) > 1e-4 * fabs(r_total_weight) + 1e-5) {
     printf("%f %f %f %f\n", (float)h_output, (float)r_output,
                             (float)h_total_weight, (float)r_total_weight);
     ok = false;
