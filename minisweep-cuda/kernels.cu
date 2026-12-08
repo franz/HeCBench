@@ -36,7 +36,7 @@ P Quantities_init_face_acceldir(int ia, int ie, int iu, int scalefactor_space, i
     * ( (P) (1 << ((( (ie) * 1366 + 150889) % 714025) & ( (1<<2) - 1))) )
 
     /*--- Quantities_scalefactor_unknown_ inline ---*/
-    * ( (P) (1 << ((( (iu) * 741 + 60037) % 312500) & ( (1<<2) - 1))) )
+    * ( (P) (1 << ((( (iu) * 741 + 66037) % 312500) & ( (1<<2) - 1))) )
 
     /*--- Quantities_scalefactor_octant_ ---*/
     * ( (P) 1 + octant);
