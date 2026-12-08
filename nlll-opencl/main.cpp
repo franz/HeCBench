@@ -23,7 +23,8 @@ void eval(ocl_env &env,
   int64_t input_size = nframe * kdim * n_classes;
   int64_t input_size_bytes = input_size * sizeof(scalar_t);
 
-  int64_t weights_size = nframe;
+  // one weight per class (weights are indexed by the target class)
+  int64_t weights_size = n_classes;
   int64_t weights_size_bytes = weights_size * sizeof(scalar_t);
 
   int64_t target_size = nframe;
@@ -111,7 +112,8 @@ void driver(ocl_env &env, char** argv) {
   const int64_t input_size = nframe * kdim * n_classes;
   const int64_t input_size_bytes = input_size * sizeof(scalar_t);
 
-  const int64_t weights_size = nframe;
+  // one weight per class (weights are indexed by the target class)
+  const int64_t weights_size = n_classes;
   const int64_t weights_size_bytes = weights_size * sizeof(scalar_t);
 
   const int64_t target_size = nframe;
