@@ -76,6 +76,8 @@ class Mandel {
   Mandel(int row_count, int col_count, int max_iterations)
       : p_(row_count, col_count, max_iterations) {
     data_ = new int[ p_.row_count() * p_.col_count() ];
+    // -1 marks pixels that have not been computed (checked in Verify)
+    for (int i = 0; i < p_.row_count() * p_.col_count(); i++) data_[i] = -1;
   }
 
   ~Mandel() { delete[] data_; }
@@ -115,12 +117,18 @@ class Mandel {
     int diff = 0;
     for (int i = 0; i < p_.row_count(); ++i) {
       for (int j = 0; j < p_.col_count(); ++j) {
+        if (GetValue(i,j) < 0) {
+          std::cout << "Fail verification - pixel (" << i << ", " << j << ") was not computed" << std::endl;
+          throw std::runtime_error("Verification failure");
+        }
         if (m.GetValue(i,j) != GetValue(i,j))
           diff++;
       }
     }
 
-    double tolerance = 0.05;
+    // iteration counts near the set boundary are chaotic, so a few pixels
+    // may differ (e.g. with FMA contraction); allow at most 1%
+    double tolerance = 0.01;
     double ratio = (double)diff / (double)(p_.row_count() * p_.col_count());
 
 #if _DEBUG
