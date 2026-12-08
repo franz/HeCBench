@@ -50,6 +50,7 @@ int main( int argc, char** argv )
   dims_g.ne   = Arguments_consume_int_or_default( &args, "--ne", 30 );
   dims_g.na   = Arguments_consume_int_or_default( &args, "--na", 33 );
   niterations = Arguments_consume_int_or_default( &args, "--niterations", 1 );
+  const int nblock_z = Arguments_consume_int_or_default( &args, "--nblock_z", 1 );
   dims_g.nm   = NM;
 
   if (dims_g.ncell_x <= 0) { printf("Invalid ncell_x supplied."); return -1; }
@@ -59,6 +60,7 @@ int main( int argc, char** argv )
   if (dims_g.nm <= 0     ) { printf("Invalid nm supplied."); return -1; }
   if (dims_g.na <= 0     ) { printf("Invalid na supplied."); return -1; }
   if (niterations < 1    ) { printf("Invalid iteration count supplied."); return -1; }
+  if (nblock_z < 1 || dims_g.ncell_z % nblock_z != 0) { printf("Invalid nblock_z supplied (must divide ncell_z)."); return -1; }
 
   /*---Initialize (local) dimensions - no domain decomposition---*/
   dims.ncell_x = dims_g.ncell_x;
@@ -186,7 +188,7 @@ int main( int argc, char** argv )
   //for (int i = 0; i < Dimensions_size_state( dims, NU ); i++) vo[i] = (P)0;
 
   /*---Initialize sweeper---*/
-  sweeper.nblock_z = 1; //NOTE: will not work efficiently in parallel.
+  sweeper.nblock_z = nblock_z; //NOTE: will not work efficiently in parallel.
   sweeper.noctant_per_block = NOCTANT;
   sweeper.nblock_octant     = 1;
 
@@ -316,9 +318,9 @@ int main( int argc, char** argv )
       q.submit([&] (sycl::handler &cgh) {
         cgh.parallel_for<class set_facexz>(sycl::nd_range<3>(xz_gws, xz_lws), [=] (sycl::nd_item<3> item) {
           init_facexz(ix_base, iy_base, dims_b_ne, dims_b_na, 
-                      dims_b_ncell_x, dims_b_ncell_y, dims_ncell_z, 
-                      1, //proc_x_min, 
-                      1, //proc_x_max, 
+                      dims_b_ncell_x, dims_b_ncell_y, dims_b_ncell_z, 
+                      1, //proc_y_min, 
+                      1, //proc_y_max, 
                       stepinfoall, d_facexz, item);
         });
       });
@@ -332,9 +334,9 @@ int main( int argc, char** argv )
         cgh.parallel_for<class set_faceyz>(
           sycl::nd_range<3>(yz_gws, yz_lws), [=] (sycl::nd_item<3> item) {
           init_faceyz(ix_base, iy_base, dims_b_ne, dims_b_na, 
-                      dims_b_ncell_x, dims_b_ncell_y, dims_ncell_z, 
-                      1, //proc_y_min, 
-                      1, //proc_y_max, 
+                      dims_b_ncell_x, dims_b_ncell_y, dims_b_ncell_z, 
+                      1, //proc_x_min, 
+                      1, //proc_x_max, 
                       stepinfoall, d_faceyz, item);
         });
       });
