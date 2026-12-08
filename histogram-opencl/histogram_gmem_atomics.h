@@ -56,8 +56,7 @@ double run_gmem_atomics(
     cl_mem d_part_hist = ocl_buffer(g_ocl, CL_MEM_READ_WRITE, total_blocks * NUM_PARTS * sizeof(unsigned int));
 
     size_t block2 = 128;
-    // as in the CUDA version, grid2 is computed from block.x (32), not block2
-    size_t grid2 = (3 * NUM_BINS + block[0] - 1) / block[0];
+    size_t grid2 = (ACTIVE_CHANNELS * NUM_BINS + block2 - 1) / block2;
 
     cl_kernel k_atomics = GetKernel(std::string("histogram_gmem_atomics_") + PixelTypeName<PixelType>::name);
     cl_kernel k_accum = GetKernel("histogram_gmem_accum_" + std::to_string(ACTIVE_CHANNELS));

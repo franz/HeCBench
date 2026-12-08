@@ -105,7 +105,7 @@ __kernel void histogram_gmem_accum_##ACTIVE_CHANNELS(                           
     __global unsigned int *out)                                                   \
 {                                                                                 \
     int i = get_global_id(0);                                                     \
-    if (i > ACTIVE_CHANNELS * NUM_BINS)                                           \
+    if (i >= ACTIVE_CHANNELS * NUM_BINS)                                          \
         return; /* out of range */                                                \
                                                                                   \
     unsigned int total = 0;                                                       \
@@ -185,7 +185,7 @@ __kernel void histogram_smem_accum_##ACTIVE_CHANNELS(                           
     __global unsigned int *out)                                                   \
 {                                                                                 \
     int i = get_global_id(0);                                                     \
-    if (i > ACTIVE_CHANNELS * NUM_BINS) return; /* out of range */                \
+    if (i >= ACTIVE_CHANNELS * NUM_BINS) return; /* out of range */               \
     unsigned int total = 0;                                                       \
     for (int j = 0; j < n; j++)                                                   \
         total += in[i + NUM_PARTS * j];                                           \

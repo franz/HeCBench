@@ -98,7 +98,7 @@ double run_gmem_atomics(
         sycl::nd_range<1>(sycl::range<1>((ACTIVE_CHANNELS * NUM_BINS + 127) / 128 * 128), sycl::range<1>(128)),
         [=] (sycl::nd_item<1> item) {
         int i = item.get_global_id(0);
-        if (i > ACTIVE_CHANNELS * NUM_BINS) return; // out of range
+        if (i >= ACTIVE_CHANNELS * NUM_BINS) return; // out of range
 
         unsigned int total = 0;
         for (int j = 0; j < total_blocks; j++)
