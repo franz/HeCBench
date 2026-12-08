@@ -152,7 +152,7 @@ int main(int argc, char * argv[])
           unsigned int activeThreads = (1 << levels) / 2;
           unsigned int midOutPos = curSignalLength / 2;
           
-          const float rsqrt_two = 0.7071f;
+          const float rsqrt_two = 0.70710678f; // 1/sqrt(2)
           for(unsigned int i = 0; i < levels; ++i)
           {
 
@@ -220,10 +220,18 @@ int main(int argc, char * argv[])
   // Verify
   calApproxFinalOnHost(inData, hOutData, signalLength);
 
+  // normwise tolerance: hOutData[0] (the signal mean, ~4.5) dominates,
+  // while the detail coefficients are only ~1e-3 at the default size,
+  // so a fixed absolute tolerance would not check them at all
+  float h_max = 0.f;
+  for(unsigned int i = 0; i < signalLength; ++i)
+    h_max = fmaxf(h_max, fabsf(hOutData[i]));
+  const float tol = 1e-5f * h_max;
+
   bool ok = true;
   for(unsigned int i = 0; i < signalLength; ++i)
   {
-    if(fabs(dOutData[i] - hOutData[i]) > 0.1f)
+    if(fabsf(dOutData[i] - hOutData[i]) > tol)
     {
       ok = false;
       break;

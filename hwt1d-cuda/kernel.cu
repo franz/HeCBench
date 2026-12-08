@@ -73,7 +73,7 @@ void dwtHaar1D( const float *__restrict__ inSignal,
     unsigned int activeThreads = (1 << levels) / 2;
     unsigned int midOutPos = signalLength / 2;
     
-    const float rsqrt_two = 0.7071f;
+    const float rsqrt_two = 0.70710678f; // 1/sqrt(2)
     for(unsigned int i = 0; i < levels; ++i)
     {
 

@@ -99,10 +99,18 @@ int main(int argc, char * argv[])
   // Verify
   calApproxFinalOnHost(inData, hOutData, signalLength);
 
+  // normwise tolerance: hOutData[0] (the signal mean, ~4.5) dominates,
+  // while the detail coefficients are only ~1e-3 at the default size,
+  // so a fixed absolute tolerance would not check them at all
+  float h_max = 0.f;
+  for(unsigned int i = 0; i < signalLength; ++i)
+    h_max = fmaxf(h_max, fabsf(hOutData[i]));
+  const float tol = 1e-5f * h_max;
+
   bool ok = true;
   for(unsigned int i = 0; i < signalLength; ++i)
   {
-    if(fabs(dOutData[i] - hOutData[i]) > 0.1f)
+    if(fabsf(dOutData[i] - hOutData[i]) > tol)
     {
       ok = false;
       break;
