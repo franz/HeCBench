@@ -177,7 +177,7 @@ void calcPivotPoints(float *histogram, int histosize, int listsize,
   for(int i=0; i<histosize; i++)
   {
     if(i == histosize - 1){
-      if(!(p_idx < divisions)){
+      if(p_idx < divisions){
         pivotPoints[p_idx++] = startsAt + (we_need/histogram[i]) * histo_width;
       }
       break;
