@@ -105,8 +105,7 @@ int main(int argc, char** argv)
   auto time = std::chrono::duration_cast<std::chrono::nanoseconds>(end - start).count();
   std::cout << "Average kernel execution time " << (time * 1e-9f) / repeat << " (s)\n";
 
-  // the CUDA version copies sizeof(int)*M*P bytes (kept as is)
-  OCL_CHECK(clEnqueueReadBuffer(env.queue, c_device, CL_TRUE, 0, sizeof(int)*M*P, c_back, 0, NULL, NULL));
+  OCL_CHECK(clEnqueueReadBuffer(env.queue, c_device, CL_TRUE, 0, sizeof(FP)*M*P, c_back, 0, NULL, NULL));
 
   std::cout << "Problem size: c(" << M << "," << P << ") = a(" << M << "," << N
             << ") * b(" << N << "," << P << ")\n";

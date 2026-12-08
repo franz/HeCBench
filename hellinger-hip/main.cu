@@ -112,7 +112,7 @@ int main(int argc, char** argv)
   auto time = std::chrono::duration_cast<std::chrono::nanoseconds>(end - start).count();
   std::cout << "Average kernel execution time " << (time * 1e-9f) / repeat << " (s)\n";
 
-  hipMemcpy(c_back, c_device, sizeof(int)*M*P, hipMemcpyDeviceToHost);
+  hipMemcpy(c_back, c_device, sizeof(FP)*M*P, hipMemcpyDeviceToHost);
 
   std::cout << "Problem size: c(" << M << "," << P << ") = a(" << M << "," << N
             << ") * b(" << N << "," << P << ")\n";

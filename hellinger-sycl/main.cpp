@@ -118,7 +118,7 @@ int main(int argc, char** argv)
   auto time = std::chrono::duration_cast<std::chrono::nanoseconds>(end - start).count();
   std::cout << "Average kernel execution time " << (time * 1e-9f) / repeat << " (s)\n";
   
-  q.memcpy(c_back, d_c, sizeof(int)*M*P).wait();
+  q.memcpy(c_back, d_c, sizeof(FP)*M*P).wait();
 
 #ifdef VERIFY
   bool ok = VerifyResult(h_a, h_b, h_c, c_back);
