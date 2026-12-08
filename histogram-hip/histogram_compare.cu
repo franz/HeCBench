@@ -120,13 +120,19 @@ struct TgaHeader
         idlength = fgetc(fptr);
         colormaptype = fgetc(fptr);
         datatypecode = fgetc(fptr);
-        fread(&colormaporigin, 2, 1, fptr);
-        fread(&colormaplength, 2, 1, fptr);
+        size_t n = 0;
+        n += fread(&colormaporigin, 2, 1, fptr);
+        n += fread(&colormaplength, 2, 1, fptr);
         colormapdepth = fgetc(fptr);
-        fread(&x_origin, 2, 1, fptr);
-        fread(&y_origin, 2, 1, fptr);
-        fread(&width, 2, 1, fptr);
-        fread(&height, 2, 1, fptr);
+        n += fread(&x_origin, 2, 1, fptr);
+        n += fread(&y_origin, 2, 1, fptr);
+        n += fread(&width, 2, 1, fptr);
+        n += fread(&height, 2, 1, fptr);
+        if (n != 6)
+        {
+            fprintf(stderr, "Unexpected end of file in the TGA header\n");
+            exit(-1);
+        }
         bitsperpixel = fgetc(fptr);
         imagedescriptor = fgetc(fptr);
     }

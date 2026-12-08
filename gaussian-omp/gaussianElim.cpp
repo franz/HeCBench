@@ -79,7 +79,10 @@ int main(int argc, char *argv[]) {
       printf("Error opening file: %s\n", filename);
       return 1;
     }
-    fscanf(fp, "%d", &size);
+    if (fscanf(fp, "%d", &size) != 1 || size < 1) {
+      printf("Error reading the matrix size from %s\n", filename);
+      return 1;
+    }
 
     a = (float *) malloc(size * size * sizeof(float));
     InitMat(fp,size, a, size, size);
@@ -304,7 +307,10 @@ void InitMat(FILE *fp, int size, float *ary, int nrow, int ncol)
 
   for (i=0; i<nrow; i++) {
     for (j=0; j<ncol; j++) {
-      fscanf(fp, "%f",  ary+size*i+j);
+      if (fscanf(fp, "%f",  ary+size*i+j) != 1) {
+        printf("Error reading the matrix from the input file\n");
+        exit(1);
+      }
     }
   }  
 }
@@ -319,7 +325,10 @@ void InitAry(FILE *fp, float *ary, int ary_size)
   int i;
 
   for (i=0; i<ary_size; i++) {
-    fscanf(fp, "%f",  &ary[i]);
+    if (fscanf(fp, "%f",  &ary[i]) != 1) {
+      printf("Error reading the vector from the input file\n");
+      exit(1);
+    }
   }
 }  
 /*------------------------------------------------------

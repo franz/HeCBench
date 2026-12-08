@@ -201,10 +201,13 @@ int main(int argc, char** argv) {
   unsigned int *out = NULL;
 
   // padded to 64 bytes (16 words)
-  posix_memalign((void**)&keys, 1024, sizeof(unsigned int)*N*16);
-  posix_memalign((void**)&lens, 1024, sizeof(unsigned int)*N);
-  posix_memalign((void**)&initvals, 1024, sizeof(unsigned int)*N);
-  posix_memalign((void**)&out, 1024, sizeof(unsigned int)*N);
+  if (posix_memalign((void**)&keys, 1024, sizeof(unsigned int)*N*16) ||
+      posix_memalign((void**)&lens, 1024, sizeof(unsigned int)*N) ||
+      posix_memalign((void**)&initvals, 1024, sizeof(unsigned int)*N) ||
+      posix_memalign((void**)&out, 1024, sizeof(unsigned int)*N)) {
+    printf("Failed to allocate host memory\n");
+    return 1;
+  }
 
   // the kernel supports up to 60 bytes
   srand(2);

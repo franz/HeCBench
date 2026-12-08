@@ -54,7 +54,7 @@ int main(int argc, char** argv)
     int count = 0;
     float c;
 
-    while(fscanf(fp,"%f",&c) != EOF) {
+    while(fscanf(fp,"%f",&c) == 1) {
       count++;
     }
     fclose(fp);
@@ -87,8 +87,15 @@ int main(int argc, char** argv)
   else {
     FILE *fp;
     fp = fopen(argv[1],"r");
+    if(fp == NULL) {
+      printf("Error reading file \n");
+      exit(EXIT_FAILURE);
+    }
     for(int i = 0; i < numElements; i++) {
-      fscanf(fp,"%f",&cpu_idata[i]);
+      if(fscanf(fp,"%f",&cpu_idata[i]) != 1) {
+        printf("Error reading file \n");
+        exit(EXIT_FAILURE);
+      }
       datamin = fminf(cpu_idata[i], datamin);
       datamax = fmaxf(cpu_idata[i],datamax);
     }
