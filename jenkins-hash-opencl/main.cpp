@@ -179,8 +179,10 @@ int main(int argc, char** argv) {
 
   // the kernel supports up to 60 bytes
   srand(2);
-  char src[64];
-  memcpy(src, str, 64);
+  // str is only 31 bytes: copy it into a zero-filled buffer instead of
+  // reading 64 bytes past the end of the string literal
+  char src[64] = {0};
+  memcpy(src, str, strlen(str));
   for (unsigned long i = 0; i < N; i++) {
     memcpy((unsigned char*)keys+i*16*sizeof(unsigned int), src, 64);
     lens[i] = rand()%61;
