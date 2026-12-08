@@ -85,6 +85,12 @@ int main(int argc, char* argv[]) {
 
   const int width = atoi(argv[1]);
   const int height = atoi(argv[2]);
+  // the detections are placed with rand() % (width - 64) and
+  // rand() % (height - 64)
+  if (width <= 64 || height <= 64) {
+    printf("width and height must be greater than 64\n");
+    return 1;
+  }
   const int img_size = width * height;
   const int img_size_byte = sizeof(float3) * width * height;
 
