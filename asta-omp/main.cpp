@@ -210,7 +210,7 @@ int main(int argc, char **argv) {
               data3 = h_in_out[row * b + i];
             i += omp_get_num_threads();
             if(i < b)
-              data4 = omp_get_num_threads();
+              data4 = h_in_out[row * b + i];
 
             if(tid == 0) {
 #pragma omp atomic read
