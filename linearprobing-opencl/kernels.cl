@@ -6,6 +6,7 @@ typedef struct
   uint value;
 } KeyValue;
 
+// must match kHashTableCapacity in linearprobing.h
 #define kHashTableCapacity (64u*1024u*1024u) //128 * 1024 * 1024;
 
 #define kEmpty 0xffffffffu
