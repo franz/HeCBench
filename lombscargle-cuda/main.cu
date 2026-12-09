@@ -172,7 +172,7 @@ int main(int argc, char* argv[]) {
   cudaMemcpy(d_y, y, sizeof(float)*x_shape, cudaMemcpyHostToDevice);
   cudaMemcpy(d_f, f, sizeof(float)*freqs_shape, cudaMemcpyHostToDevice);
 
-  dim3 grids ((freqs_shape + 255)/256*256);
+  dim3 grids ((freqs_shape + 255)/256);
   dim3 threads (256);
 
   cudaDeviceSynchronize();

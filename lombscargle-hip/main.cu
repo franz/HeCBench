@@ -172,7 +172,7 @@ int main(int argc, char* argv[]) {
   hipMemcpy(d_y, y, sizeof(float)*x_shape, hipMemcpyHostToDevice);
   hipMemcpy(d_f, f, sizeof(float)*freqs_shape, hipMemcpyHostToDevice);
 
-  dim3 grids ((freqs_shape + 255)/256*256);
+  dim3 grids ((freqs_shape + 255)/256);
   dim3 threads (256);
 
   hipDeviceSynchronize();
