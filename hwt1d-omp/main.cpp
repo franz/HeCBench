@@ -124,7 +124,7 @@ int main(int argc, char * argv[])
       #pragma omp target teams num_teams(teams) thread_limit(groupSize)
       {
         float lmem [512];
-        #pragma omp parallel 
+        #pragma omp parallel num_threads(groupSize)
         {
           size_t localId = omp_get_thread_num();
           size_t groupId = omp_get_team_num();
