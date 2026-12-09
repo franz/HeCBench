@@ -3,7 +3,7 @@ void kernel0(struct ComplexFloat *AT, struct ComplexFloat *X, struct ComplexFloa
 {
   #pragma omp target teams num_teams(12) thread_limit(32) 
   {
-    #pragma omp parallel 
+    #pragma omp parallel num_threads(32)
     {
     int b0 = omp_get_team_num();
     int t0 = omp_get_thread_num();
@@ -60,7 +60,7 @@ void kernel1(struct ComplexFloat *AT, struct ComplexFloat *X, struct ComplexFloa
 {
   #pragma omp target teams num_teams(12) thread_limit(32) 
   {
-    #pragma omp parallel 
+    #pragma omp parallel num_threads(32)
     {
     int b0 = omp_get_team_num();
     int t0 = omp_get_thread_num();
