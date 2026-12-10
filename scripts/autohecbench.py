@@ -109,6 +109,8 @@ def main():
     parser = argparse.ArgumentParser(description='HeCBench runner')
     parser.add_argument('--output', '-o',
                         help='Output file for csv results')
+    parser.add_argument('--output-github-actions-json', default=None, metavar='PATH',
+                        help='Output file for results in github-action-benchmark JSON format')
     parser.add_argument('--repeat', '-r', type=int, default=1,
                         help='Repeat benchmark run')
     parser.add_argument('--warmup', '-w', type=bool, default=True,
@@ -198,6 +200,10 @@ def main():
         print("Repeat value is zero. Exiting.")
         return
 
+    # JSON output replaces CSV output entirely
+    if args.output_github_actions_json:
+        args.output = None
+
     outfile = sys.stdout
     existing = {}
     if args.output:
@@ -210,6 +216,14 @@ def main():
             print("Found bench: {}", bench)
             existing[bench] = True
         outfile.seek(0, 2)
+
+    json_results = []
+    if args.output_github_actions_json:
+        if os.path.isfile(args.output_github_actions_json):
+            with open(args.output_github_actions_json) as f:
+                json_results = json.load(f)
+            for entry in json_results:
+                existing[entry["name"]] = True
 
     extra_env = {}
     extra_env.update(os.environ)
@@ -253,8 +267,14 @@ def main():
                 res_stddev = 0
                 res_coefvar = 0
 
-            print(b.name + "," + str(res_min)  + "," + str(res_avg)  + "," + str(res_stddev) +
-                  "," + str(res_coefvar), file=outfile, flush=True)
+            if args.output_github_actions_json:
+                json_results.append({"name": b.name, "unit": "Seconds", "value": res_min})
+                # rewrite the whole file after each benchmark so partial runs keep their results
+                with open(args.output_github_actions_json, 'w') as f:
+                    json.dump(json_results, f, indent=2)
+            else:
+                print(b.name + "," + str(res_min)  + "," + str(res_avg)  + "," + str(res_stddev) +
+                      "," + str(res_coefvar), file=outfile, flush=True)
         except Exception as err:
             print("Error running: {}".format(b.name), flush=True)
             print(err, flush=True)
