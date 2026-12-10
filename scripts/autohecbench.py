@@ -29,7 +29,7 @@ class Benchmark:
             self.MAKE_ARGS.append('CC=hipcc')
             self.MAKE_ARGS.append('CXX=hipcc')
         else:
-            self.MAKE_ARGS = []
+            self.MAKE_ARGS = ['CC=gcc', 'CXX=g++']
 
         if args.extra_compile_flags:
             flags = args.extra_compile_flags.replace(',',' ')
@@ -37,6 +37,8 @@ class Benchmark:
 
         if name.endswith('opencl') and args.opencl_inc_dir:
             self.MAKE_ARGS.append('OPENCL_INC={}'.format(args.opencl_inc_dir))
+        if name.endswith('opencl') and args.opencl_lib_dir:
+            self.MAKE_ARGS.append('OPENCL_LIB={}'.format(args.opencl_inc_dir))
 
         if args.bench_dir:
             self.path = os.path.realpath(os.path.join(args.bench_dir, name))
@@ -127,6 +129,8 @@ def main():
                         help='exit after compilation')
     parser.add_argument('--opencl-inc-dir', default='/usr/include',
                         help='Include directory with CL/cl.h')
+    parser.add_argument('--opencl-lib-dir', default='/usr/lib',
+                        help='library directory holding libOpenCL.so')
     parser.add_argument('--extra-compile-flags', '-e', default='',
                         help='Additional compilation flags (inserted before the predefined CFLAGS)')
     parser.add_argument('--clean', '-c', action='store_true',
