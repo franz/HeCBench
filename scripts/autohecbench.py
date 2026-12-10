@@ -121,6 +121,8 @@ def main():
                         help='AMD Architecture')
     parser.add_argument('--gcc-toolchain', default='',
                         help='GCC toolchain location')
+    parser.add_argument('--compile-only', type=bool, default=False,
+                        help='exit after compilation')
     parser.add_argument('--opencl-inc-dir', default='/usr/include',
                         help='Include directory with CL/cl.h')
     parser.add_argument('--extra-compile-flags', '-e', default='',
@@ -187,6 +189,8 @@ def main():
         print("Compilation failed, exiting")
         print(e)
         sys.exit(1)
+    if args.compile_only:
+        sys.exit(0)
 
     t_compiled = time.time()
     if args.repeat == 0:
