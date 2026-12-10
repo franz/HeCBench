@@ -205,25 +205,17 @@ def main():
         args.output = None
 
     outfile = sys.stdout
-    existing = {}
     if args.output:
         if os.path.isfile(args.output):
             outfile = open(args.output, 'r+t')
         else:
             outfile = open(args.output, 'w+t')
-        for line in outfile:
-            bench, *rest = line.split(',')
-            print("Found bench: {}", bench)
-            existing[bench] = True
-        outfile.seek(0, 2)
 
     json_results = []
     if args.output_github_actions_json:
         if os.path.isfile(args.output_github_actions_json):
             with open(args.output_github_actions_json) as f:
                 json_results = json.load(f)
-            for entry in json_results:
-                existing[entry["name"]] = True
 
     extra_env = {}
     extra_env.update(os.environ)
@@ -239,15 +231,6 @@ def main():
     for i, b in enumerate(benches):
         try:
             print("\nrunning {}/{}: {}".format(i, len(benches), b.name), flush=True)
-            if b.name in existing:
-                print("result already exists, skipping", flush=True)
-                continue
-            if (b.name.startswith("tensorAccessor")
-                or b.name.startswith("matern")
-                or b.name.startswith("wyllie")
-                or b.name.startswith("sort-sycl")):
-                print("will likely timeout, skipping", flush=True)
-                continue
             time.sleep(1)
 
             if args.warmup:
