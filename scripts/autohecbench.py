@@ -38,7 +38,7 @@ class Benchmark:
         if name.endswith('opencl') and args.opencl_inc_dir:
             self.MAKE_ARGS.append('OPENCL_INC={}'.format(args.opencl_inc_dir))
         if name.endswith('opencl') and args.opencl_lib_dir:
-            self.MAKE_ARGS.append('OPENCL_LIB={}'.format(args.opencl_inc_dir))
+            self.MAKE_ARGS.append('OPENCL_LIB={}'.format(args.opencl_lib_dir))
 
         if args.bench_dir:
             self.path = os.path.realpath(os.path.join(args.bench_dir, name))
@@ -62,7 +62,7 @@ class Benchmark:
         if self.verbose:
             out = subprocess.PIPE
 
-        proc = subprocess.run(["make"] + self.MAKE_ARGS, cwd=self.path, capture_output=True, encoding="ascii")
+        proc = subprocess.run(["make"] + self.MAKE_ARGS, cwd=self.path, capture_output=True, encoding="utf-8", errors="replace")
         try:
             proc.check_returncode()
         except subprocess.CalledProcessError as e:
@@ -89,7 +89,7 @@ class Benchmark:
         cmd.append("./" + self.binary)
         cmd.extend(self.args)
         print("Running: " + " ".join(cmd))
-        proc = subprocess.run(cmd, cwd=self.path, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="ascii", timeout=5200, env=extra_env)
+        proc = subprocess.run(cmd, cwd=self.path, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8", errors="replace", timeout=600, env=extra_env)
         out = proc.stdout
         if self.verbose:
             print(out)
